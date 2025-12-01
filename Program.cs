@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
 using System.Text;
 using DSharpPlus;
+using DSharpPlus.SlashCommands;
+using DiscordC2;
 
 namespace DiscordC2;
 
@@ -27,6 +29,9 @@ namespace DiscordC2;
                 TokenType = TokenType.Bot,
                 Intents = DiscordIntents.AllUnprivileged | DiscordIntents.MessageContents
         });
+
+        var slash = discord.UseSlashCommands();
+        slash.RegisterCommands<SlashCommands>();
 
         discord.MessageCreated += async (s, e) => {
             if (e.Message.Content.ToLower().StartsWith("cmd")) {
